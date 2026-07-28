@@ -1,0 +1,12 @@
+.distignore
+.gitignore
+.git
+node_modules
+src
+bin
+package.json
+package-lock.json
+composer.json
+composer.lock
+phpcs.xml
+*.zip

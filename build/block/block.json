@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "formnx/form",
+  "version": "1.0.0",
+  "title": "FormNX Form",
+  "category": "embed",
+  "description": "Embed a FormNX form, survey or quiz — inline with auto-height, or as a popup.",
+  "keywords": [
+    "form",
+    "survey",
+    "quiz",
+    "contact",
+    "formnx"
+  ],
+  "textdomain": "formnx",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "attributes": {
+    "formUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "embedType": {
+      "type": "string",
+      "default": "inline"
+    },
+    "heightMode": {
+      "type": "string",
+      "default": "auto"
+    },
+    "height": {
+      "type": "number",
+      "default": 700
+    },
+    "buttonText": {
+      "type": "string",
+      "default": ""
+    },
+    "popupTrigger": {
+      "type": "string",
+      "default": "button"
+    },
+    "popupDelay": {
+      "type": "number",
+      "default": 4
+    },
+    "popupScroll": {
+      "type": "number",
+      "default": 60
+    },
+    "popupFullscreen": {
+      "type": "boolean",
+      "default": false
+    },
+    "popupHideClose": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css"
+}

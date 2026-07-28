@@ -1,0 +1,17 @@
+{
+	"name": "formnx-wp-plugin",
+	"version": "1.0.0",
+	"private": true,
+	"description": "FormNX WordPress plugin — build tooling",
+	"scripts": {
+		"build": "npm run sync-embed && wp-scripts build",
+		"start": "wp-scripts start",
+		"sync-embed": "bash bin/sync-embed.sh",
+		"plugin-zip": "wp-scripts plugin-zip",
+		"lint:js": "wp-scripts lint-js src",
+		"make-pot": "wp i18n make-pot . languages/formnx.pot --exclude=node_modules,build"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	}
+}

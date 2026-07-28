@@ -1,0 +1,214 @@
+# Copyright (C) 2026 FormNX
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Project-Id-Version: FormNX – Embed Forms, Surveys & Quizzes 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formnx\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-07-28T18:13:14+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: formnx\n"
+
+#. Plugin Name of the plugin
+#: formnx.php
+msgid "FormNX – Embed Forms, Surveys & Quizzes"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: formnx.php
+msgid "https://formnx.com/wordpress-form-builder"
+msgstr ""
+
+#. Description of the plugin
+#: formnx.php
+msgid "Embed your FormNX forms, surveys and quizzes in WordPress with a Gutenberg block, shortcode or Elementor widget — inline with auto-height, or as a popup."
+msgstr ""
+
+#. Author of the plugin
+#: formnx.php
+msgid "FormNX"
+msgstr ""
+
+#. Author URI of the plugin
+#: formnx.php
+msgid "https://formnx.com"
+msgstr ""
+
+#: includes/class-formnx-block.php:53
+#: includes/class-formnx-elementor-widget.php:96
+#: includes/class-formnx-elementor-widget.php:123
+#: includes/class-formnx-renderer.php:68
+#: includes/class-formnx-shortcode.php:33
+#: src/block/edit.js:183
+#: src/block/edit.js:246
+msgid "Open form"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:18
+#: includes/class-formnx-elementor-widget.php:36
+#: src/block/edit.js:85
+msgid "FormNX Form"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:42
+msgid "Form URL"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:45
+msgid "Paste the public link of your FormNX form (Publish → Link)."
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:53
+#: src/block/edit.js:138
+msgid "Embed type"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:57
+#: src/block/edit.js:141
+msgid "Inline"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:58
+#: src/block/edit.js:142
+msgid "Popup"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:66
+#: src/block/edit.js:149
+msgid "Height"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:70
+#: src/block/edit.js:152
+msgid "Auto (resize to content)"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:71
+#: src/block/edit.js:153
+msgid "Fixed"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:80
+#: src/block/edit.js:160
+msgid "Height (px)"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:94
+#: src/block/edit.js:181
+msgid "Button text"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:104
+#: src/block/edit.js:228
+msgid "Fullscreen popup"
+msgstr ""
+
+#. translators: %s: example form URL
+#: includes/class-formnx-renderer.php:83
+#, php-format
+msgid "FormNX: please set a valid FormNX form URL (e.g. %s/f/your-form)."
+msgstr ""
+
+#: includes/class-formnx-renderer.php:137
+msgid "FormNX form"
+msgstr ""
+
+#: src/block/edit.js:86
+msgid "Paste the public link of your FormNX form (Publish tab → Link)."
+msgstr ""
+
+#: src/block/edit.js:93
+msgid "That does not look like a FormNX form URL. Example:"
+msgstr ""
+
+#: src/block/edit.js:111
+msgid "Embed form"
+msgstr ""
+
+#: src/block/edit.js:129
+msgid "Change URL"
+msgstr ""
+
+#: src/block/edit.js:135
+msgid "Embed"
+msgstr ""
+
+#: src/block/edit.js:171
+msgid "Popup options"
+msgstr ""
+
+#: src/block/edit.js:174
+msgid "Open with a button"
+msgstr ""
+
+#: src/block/edit.js:189
+msgid "Open automatically after a delay"
+msgstr ""
+
+#: src/block/edit.js:195
+msgid "Delay (seconds)"
+msgstr ""
+
+#: src/block/edit.js:205
+msgid "Open on scroll"
+msgstr ""
+
+#: src/block/edit.js:211
+msgid "Scroll depth (%)"
+msgstr ""
+
+#: src/block/edit.js:222
+msgid "Open on exit intent"
+msgstr ""
+
+#: src/block/edit.js:234
+msgid "Hide close button"
+msgstr ""
+
+#: src/block/edit.js:250
+msgid "Popup opens automatically (no visible button on the page)."
+msgstr ""
+
+#: src/block/edit.js:261
+msgid "FormNX form preview"
+msgstr ""
+
+#: src/block/block.json
+msgctxt "block title"
+msgid "FormNX Form"
+msgstr ""
+
+#: src/block/block.json
+msgctxt "block description"
+msgid "Embed a FormNX form, survey or quiz — inline with auto-height, or as a popup."
+msgstr ""
+
+#: src/block/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr ""
+
+#: src/block/block.json
+msgctxt "block keyword"
+msgid "survey"
+msgstr ""
+
+#: src/block/block.json
+msgctxt "block keyword"
+msgid "quiz"
+msgstr ""
+
+#: src/block/block.json
+msgctxt "block keyword"
+msgid "contact"
+msgstr ""
+
+#: src/block/block.json
+msgctxt "block keyword"
+msgid "formnx"
+msgstr ""

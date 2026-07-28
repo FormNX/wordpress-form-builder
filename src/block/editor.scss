@@ -1,0 +1,32 @@
+.formnx-block {
+	&__url-row {
+		display: flex;
+		gap: 8px;
+		width: 100%;
+
+		.components-base-control {
+			flex: 1;
+		}
+	}
+
+	&__popup-preview {
+		padding: 24px;
+		border: 1px dashed #ccc;
+		border-radius: 4px;
+		text-align: center;
+
+		.formnx-popup-button {
+			background: #0070f3;
+			color: #fff;
+			border: 0;
+			border-radius: 8px;
+			padding: 12px 24px;
+			font-size: 16px;
+		}
+	}
+
+	&__popup-note {
+		color: #757575;
+		font-size: 13px;
+	}
+}
