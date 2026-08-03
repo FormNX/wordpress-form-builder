@@ -16,15 +16,32 @@ Embed your FormNX forms, surveys and quizzes in WordPress — Gutenberg block, s
 
 **Ways to embed**
 
-* **Gutenberg block** — search for "FormNX", paste your form link, and see a live preview right in the editor.
+* **Gutenberg block** — search for "FormNX", paste your form link, and see a live preview right in the editor. The block toolbar has a *Change URL* button to swap forms, and the block supports wide/full alignment.
 * **Shortcode** — `[formnx url="https://fill.formnx.com/f/your-form"]` works in the Classic Editor and in any page builder with a shortcode or text element (Divi, WPBakery, Beaver Builder…).
-* **Elementor widget** — a native "FormNX Form" widget when Elementor is active.
+* **Elementor widget** — a native "FormNX Form" widget when Elementor is active, with the same inline/popup and height controls.
 
-**Display options**
+**Inline embeds**
 
-* **Inline with auto-height** — the embed resizes itself to the form's content, so there are no scrollbars, even with conditional fields that show and hide.
-* **Inline with fixed height** — set an exact pixel height; loads zero JavaScript.
-* **Popup** — open the form in a modal from a button, after a time delay, at a scroll depth, or on exit intent. Optional fullscreen mode.
+* **Auto-height (default)** — the embed continuously resizes itself to the form's content, so there are never scrollbars or cut-off fields, even when conditional logic shows and hides questions mid-fill.
+* **Fixed height** — set an exact pixel height instead; this mode loads zero JavaScript.
+
+**Popup embeds**
+
+Open the form in a centered modal instead of inline. Triggers can be combined:
+
+* **Button** — a customizable button (your own text) that visitors click.
+* **Time delay** — opens automatically N seconds after the page loads.
+* **Scroll depth** — opens when the visitor has scrolled a percentage of the page.
+* **Exit intent** — opens when the cursor moves to leave the page.
+
+Extras: near-fullscreen mode, optional hidden close button, Esc / overlay-click to dismiss, page scroll locked while open. Automatic triggers fire at most once per page view.
+
+**Shortcode reference**
+
+* `[formnx url="…"]` — inline, auto-height
+* `[formnx url="…" height="900"]` — inline, fixed 900px
+* `[formnx url="…" type="popup" text="Contact us"]` — popup button
+* `[formnx url="…" type="popup" trigger="button,exit" delay="4" scroll="60" fullscreen="true" close="false"]` — combined triggers with all options
 
 **More reasons you'll like it**
 
