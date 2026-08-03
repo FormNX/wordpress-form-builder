@@ -14,3 +14,4 @@ composer.lock
 phpcs.xml
 *.zip
 .DS_Store
+DEVELOPMENT.md

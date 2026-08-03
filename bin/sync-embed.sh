@@ -11,8 +11,10 @@ REPO="${FORMNX_REPO_PATH:-$HOME/Sites/form-gen-ai}"
 DEST="$(cd "$(dirname "$0")/.." && pwd)/assets/js"
 
 if [ ! -d "$REPO" ]; then
-	echo "FormNX repo not found at $REPO (set FORMNX_REPO_PATH)" >&2
-	exit 1
+	# CI / machines without the app repo: the synced copies in assets/js are
+	# committed, so building without a fresh sync is safe.
+	echo "FormNX repo not found at $REPO — skipping sync, using committed assets/js copies" >&2
+	exit 0
 fi
 
 SHA=$(git -C "$REPO" rev-parse --short HEAD)
