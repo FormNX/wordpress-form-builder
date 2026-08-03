@@ -3,11 +3,20 @@
 	"version": "1.0.0",
 	"private": true,
 	"description": "FormNX WordPress plugin — build tooling",
+	"files": [
+		"formnx.php",
+		"uninstall.php",
+		"readme.txt",
+		"includes",
+		"assets",
+		"build",
+		"languages"
+	],
 	"scripts": {
 		"build": "npm run sync-embed && wp-scripts build",
 		"start": "wp-scripts start",
 		"sync-embed": "bash bin/sync-embed.sh",
-		"plugin-zip": "wp-scripts plugin-zip",
+		"plugin-zip": "rm -rf dist formnx.zip && mkdir -p dist/formnx && rsync -a --exclude-from=.distignore ./ dist/formnx/ && (cd dist && zip -rq ../formnx.zip formnx) && rm -rf dist && echo 'formnx.zip ready'",
 		"lint:js": "wp-scripts lint-js src",
 		"make-pot": "wp i18n make-pot . languages/formnx.pot --exclude=node_modules,build"
 	},

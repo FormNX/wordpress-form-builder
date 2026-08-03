@@ -4,9 +4,12 @@
 node_modules
 src
 bin
+dist
+README.md
 package.json
 package-lock.json
 composer.json
 composer.lock
 phpcs.xml
 *.zip
+.DS_Store

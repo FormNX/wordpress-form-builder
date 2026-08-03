@@ -41,6 +41,44 @@ class Formnx_Renderer {
 	}
 
 	/**
+	 * wp_kses allowlist covering every element the renderer can emit, so
+	 * callers that must echo (e.g. the Elementor widget) can escape with
+	 * `wp_kses( Formnx_Renderer::render( $args ), Formnx_Renderer::allowed_html() )`.
+	 *
+	 * @return array
+	 */
+	public static function allowed_html() {
+		$popup_data_attrs = array(
+			'data-formnx'            => true,
+			'data-formnx-trigger'    => true,
+			'data-formnx-delay'      => true,
+			'data-formnx-scroll'     => true,
+			'data-formnx-fullscreen' => true,
+			'data-formnx-close'      => true,
+		);
+
+		return array(
+			'iframe' => array(
+				'id'      => true,
+				'src'     => true,
+				'title'   => true,
+				'style'   => true,
+				'loading' => true,
+				'allow'   => true,
+			),
+			'button' => array_merge(
+				array(
+					'type'  => true,
+					'class' => true,
+				),
+				$popup_data_attrs
+			),
+			'span'   => array_merge( array( 'style' => true ), $popup_data_attrs ),
+			'p'      => array( 'class' => true ),
+		);
+	}
+
+	/**
 	 * Render an embed.
 	 *
 	 * @param array $args {

@@ -114,7 +114,7 @@ class Formnx_Elementor_Widget extends \Elementor\Widget_Base {
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 
-		echo Formnx_Renderer::render( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- renderer escapes internally.
+		$html = Formnx_Renderer::render(
 			array(
 				'url'         => isset( $settings['form_url'] ) ? $settings['form_url'] : '',
 				'type'        => isset( $settings['embed_type'] ) ? $settings['embed_type'] : 'inline',
@@ -124,5 +124,7 @@ class Formnx_Elementor_Widget extends \Elementor\Widget_Base {
 				'fullscreen'  => ! empty( $settings['popup_fullscreen'] ),
 			)
 		);
+
+		echo wp_kses( $html, Formnx_Renderer::allowed_html() );
 	}
 }
