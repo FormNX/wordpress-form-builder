@@ -92,11 +92,11 @@ Elementor gets a native widget. Every other builder works through the `[formnx]`
 
 == Screenshots ==
 
-1. FormNX Form block with live preview in the editor
-2. Inline embed with auto-height on the front end
+1. FormNX Form block with live preview and embed options in the editor
+2. Inline embed on the front end
 3. Popup embed opened from a button
-4. Popup options in the block sidebar
-5. Shortcode in the Classic Editor
+4. Popup trigger options in the block sidebar
+5. FormNX Form widget in Elementor
 
 == Changelog ==
 
