@@ -2,51 +2,58 @@
 
 ![FormNX for WordPress](wp-assets/banner-1544x500.png)
 
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![WordPress 6.2+](https://img.shields.io/badge/WordPress-6.2%2B-21759b.svg)](#)
+[![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](#)
+[![Latest release](https://img.shields.io/github/v/release/FormNX/wordpress-form-builder)](../../releases/latest)
+
 Embed your [FormNX](https://formnx.com) forms, surveys, quizzes and order forms in WordPress in seconds — no HTML snippets to paste. Works with the block editor, the Classic Editor, Elementor, and every page builder that supports shortcodes.
 
-## FormNX features at a glance
+## 🚀 Quick start
+
+1. Install the plugin — grab `formnx.zip` from the [latest release](../../releases/latest) and upload it via **Plugins → Add New → Upload** (WordPress.org listing coming soon).
+2. In FormNX, open your form's **Publish** tab and copy the form **Link**.
+3. Add the **FormNX Form** block (or shortcode / Elementor widget) to any page and paste the link. Done.
+
+You need a FormNX account to create forms — the [free plan](https://formnx.com) is enough to get started.
+
+## ✨ FormNX features at a glance
 
 FormNX is a full no-code form builder — this plugin brings everything it can do onto your WordPress site.
 
-- **40 field types & layout blocks** — short & long text, email, phone, website, full name, address, dropdown, radio, checkbox, toggle, star rating, NPS / scale rating, range slider, input table (matrix), date & time, color picker, file & image upload, e-signature, camera photo capture, voice recorder, calculation fields, terms & GDPR consent, headings, rich text, HTML, image, YouTube, iframe, PDF embed, countdown, page break, and more.
-- **One-page & multi-page forms** — split long forms with page breaks, add an optional progress bar, and design welcome and thank-you pages (message or redirect, with QR code / barcode of the submission reference number).
-- **Conditional logic** — show or hide fields and blocks based on previous answers.
-- **Spam protection, built in** — Google reCAPTCHA with one-click enable (no API keys to configure), an always-on invisible honeypot, disposable-email blocking, duplicate submission check (by IP or by any field), and email OTP verification.
-- **Never lose a response** — partial submission capture records what respondents typed even if they abandon the form, and Save as Draft lets them resume later via an emailed link.
-- **Quizzes & timed forms** — quiz mode with per-question points, automatic scoring, immediate or manual grade release, question randomization and random subsets — plus a form timer.
-- **42 languages** — including RTL support for Arabic, Hebrew and Farsi.
-- **Payments & calculations** — collect payments via Stripe, PayPal or Razorpay; compute totals with calculation fields.
-- **Scheduling & access control** — open/close dates with timezone, response limits, password-protected forms.
-- **PDF builder** — turn submissions into designed PDFs and attach them to notification emails.
-- **Notifications** — admin emails with CC/BCC, dynamic field tags and PDF attachments, plus an autoresponder to the respondent.
-- **Integrations** — Google Sheets, Mailchimp, Slack, Discord, webhooks, Zapier and Make.
-- **And more** — 1,000+ templates, AI form generation from a prompt, white-label branding removal, custom CSS/JS.
+| Feature | What you get |
+| --- | --- |
+| 🧩 **40 field types & layout blocks** | From text and dropdowns to e-signature, file upload, camera capture, voice recorder and calculations — [full list below](#-all-40-field-types) |
+| 📄 **One-page & multi-page forms** | Page breaks, progress bar, welcome & thank-you pages (with QR / barcode reference) |
+| 🔀 **Conditional logic** | Show or hide fields and blocks based on previous answers |
+| 🛡️ **Spam protection** | One-click Google reCAPTCHA, invisible honeypot, disposable-email blocking, duplicate check, email OTP |
+| 💾 **Never lose a response** | Partial-submission capture + Save as Draft with resume-by-email links |
+| 🎓 **Quizzes & timers** | Per-question points, auto scoring, grade release, randomization, form timer |
+| 🌍 **42 languages** | Including RTL support (Arabic, Hebrew, Farsi) |
+| 💳 **Payments & calculations** | Stripe, PayPal, Razorpay + calculation fields |
+| 🗓️ **Scheduling & access control** | Open/close dates, response limits, password-protected forms |
+| 📑 **PDF builder** | Turn submissions into designed PDFs, attach them to emails |
+| ✉️ **Notifications** | Admin emails (CC/BCC, dynamic tags, PDF attachments) + autoresponder |
+| 🔗 **Integrations** | Google Sheets, Mailchimp, Slack, Discord, webhooks, Zapier, Make |
+| ⚡ **And more** | 1,000+ templates, AI form generation, white-label, custom CSS/JS |
 
-## Ways to embed
+<details id="-all-40-field-types">
+<summary>📋 <b>See all 40 field types & layout blocks</b></summary>
 
-- **Gutenberg block** — search for "FormNX", paste your form link, and see a live preview right in the editor. Toolbar *Change URL* button, wide/full alignment.
-- **Shortcode** — `[formnx url="https://fill.formnx.com/f/your-form"]` works in the Classic Editor and in any builder with a shortcode/text element (Divi, WPBakery, Beaver Builder…).
-- **Elementor widget** — a native "FormNX Form" widget with the same inline/popup and height controls.
+- **Basic** — short text, long text, number, date & time, color picker
+- **Contact info** — name, full name (prefix/first/middle/last/suffix), address (with autocomplete), email, phone, website
+- **Choices** — dropdown, radio, checkbox, toggle switch, terms & conditions, GDPR consent
+- **Survey & rating** — star rating, range slider, scale rating / NPS, input table (matrix)
+- **Layout blocks** — heading & paragraph, rich text, HTML, image, divider, spacer, page break, YouTube, iframe, PDF embed, embed code, countdown
+- **Advanced** — file upload, image upload, e-signature, calculation field, image slider, camera photo capture, voice recorder
 
-## Inline embeds
+</details>
 
-- **Auto-height (default)** — the embed continuously resizes to the form's content, so there are never scrollbars or cut-off fields, even when conditional logic shows and hides questions mid-fill.
-- **Fixed height** — set an exact pixel height; this mode loads zero JavaScript.
+## 📦 Ways to embed
 
-## Popup embeds
-
-Open the form in a centered modal instead of inline. Triggers can be combined:
-
-- **Button** — a customizable button your visitors click
-- **Time delay** — opens automatically N seconds after page load
-- **Scroll depth** — opens at a percentage of the page scrolled
-- **Exit intent** — opens when the cursor moves to leave the page
-
-Extras: near-fullscreen mode, optional hidden close button, Esc / overlay-click to dismiss, page scroll locked while open. Automatic triggers fire at most once per page view.
-
-![Popup embed](wp-assets/screenshot-3.png)
-
-## Shortcode reference
+1. **Gutenberg block** — search "FormNX", paste your form link, get a live preview right in the editor. Toolbar *Change URL* button, wide/full alignment.
+2. **Shortcode** — works in the Classic Editor and any builder with a shortcode/text element (Divi, WPBakery, Beaver Builder…).
+3. **Elementor widget** — a native "FormNX Form" widget with the same controls.
 
 ```text
 [formnx url="…"]                                            inline, auto-height
@@ -56,31 +63,35 @@ Extras: near-fullscreen mode, optional hidden close button, Esc / overlay-click 
         delay="4" scroll="60" fullscreen="true" close="false"]
 ```
 
-## More reasons you'll like it
+## 🖥️ Display options
 
-- Post-submit redirects set up in FormNX work correctly from inside the embed.
+| Mode | Behavior |
+| --- | --- |
+| **Inline · auto-height** (default) | Resizes continuously to the form's content — no scrollbars or cut-off fields, even with conditional logic |
+| **Inline · fixed height** | Exact pixel height, loads zero JavaScript |
+| **Popup** | Centered modal, triggered by **button**, **time delay**, **scroll depth** or **exit intent** (combinable) — fullscreen option, Esc/overlay dismiss, scroll lock |
+
+![Popup embed](wp-assets/screenshot-3.png)
+
+## 👍 Good to know
+
+- Post-submit redirects set in FormNX work correctly from inside the embed.
 - Plays nicely with lazy-loading and caching plugins (Smush, LiteSpeed, WP Rocket).
-- Loads its scripts only on pages that actually contain a form.
-- The plugin itself tracks nothing and stores nothing about your visitors — submissions go straight to your FormNX account.
+- Scripts load only on pages that actually contain a form.
+- The plugin tracks nothing and stores nothing about your visitors — submissions go straight to your FormNX account.
 
-## Installation
+## ❓ FAQ
 
-1. Install the plugin (WordPress.org listing coming soon — or grab `formnx.zip` from the [latest release](../../releases/latest) and upload it via Plugins → Add New → Upload).
-2. In FormNX, open your form's **Publish** tab and copy the form **Link**.
-3. Add the **FormNX Form** block (or the shortcode / Elementor widget) to any page and paste the link.
+**My embedded form shows "Not Found" (404).**
+If the form uses FormNX's *Authorized URLs* setting, add your WordPress site's domain to the form's authorized list (Form Settings → More Settings in FormNX).
 
-You need a FormNX account to create forms — the [free plan](https://formnx.com) is enough to get started.
+**Are submissions stored in WordPress?**
+No — they go straight to your FormNX account, where you can view, export, and integrate them.
 
-## FAQ
-
-**My embedded form shows "Not Found" (404).** If the form uses FormNX's *Authorized URLs* setting, add your WordPress site's domain to the form's authorized list (Form Settings → More Settings in FormNX).
-
-**Are submissions stored in WordPress?** No — they go straight to your FormNX account, where you can view, export, and integrate them.
-
-## Contributing & development
+## 🛠️ Contributing & development
 
 Build setup, architecture notes and the release process live in [DEVELOPMENT.md](DEVELOPMENT.md). Issues and PRs welcome.
 
-## License
+## 📄 License
 
 [GPLv3](LICENSE)
