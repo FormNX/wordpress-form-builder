@@ -14,6 +14,24 @@ Embed your FormNX forms, surveys and quizzes in WordPress — Gutenberg block, s
 
 [FormNX](https://formnx.com) is a no-code form builder for forms, surveys, quizzes and order forms. This plugin lets you put any FormNX form on your WordPress site in seconds — no HTML snippets to paste.
 
+= FormNX features at a glance =
+
+FormNX is a full no-code form builder — this plugin brings everything it can do onto your WordPress site.
+
+* **40 field types & layout blocks** — short & long text, email, phone, website, full name, address, dropdown, radio, checkbox, toggle, star rating, NPS / scale rating, range slider, input table (matrix), date & time, color picker, file & image upload, e-signature, camera photo capture, voice recorder, calculation fields, terms & GDPR consent, headings, rich text, HTML, image, YouTube, iframe, PDF embed, countdown, page break, and more.
+* **One-page & multi-page forms** — page breaks, optional progress bar, welcome and thank-you pages (message or redirect, with QR code / barcode of the submission reference number).
+* **Conditional logic** — show or hide fields and blocks based on previous answers.
+* **Spam protection, built in** — Google reCAPTCHA with one-click enable (no API keys to configure), an always-on invisible honeypot, disposable-email blocking, duplicate submission check (by IP or by any field), and email OTP verification.
+* **Never lose a response** — partial submission capture records what respondents typed even if they abandon the form, and Save as Draft lets them resume later via an emailed link.
+* **Quizzes & timed forms** — quiz mode with per-question points, automatic scoring, immediate or manual grade release, question randomization and random subsets — plus a form timer.
+* **42 languages** — including RTL support for Arabic, Hebrew and Farsi.
+* **Payments & calculations** — collect payments via Stripe, PayPal or Razorpay; compute totals with calculation fields.
+* **Scheduling & access control** — open/close dates with timezone, response limits, password-protected forms.
+* **PDF builder** — turn submissions into designed PDFs and attach them to notification emails.
+* **Notifications** — admin emails with CC/BCC, dynamic field tags and PDF attachments, plus an autoresponder to the respondent.
+* **Integrations** — Google Sheets, Mailchimp, Slack, Discord, webhooks, Zapier and Make.
+* **And more** — 1,000+ templates, AI form generation from a prompt, white-label branding removal, custom CSS/JS.
+
 **Ways to embed**
 
 * **Gutenberg block** — search for "FormNX", paste your form link, and see a live preview right in the editor. The block toolbar has a *Change URL* button to swap forms, and the block supports wide/full alignment.
