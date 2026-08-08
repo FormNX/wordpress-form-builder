@@ -7,7 +7,7 @@
 	"category": "embed",
 	"description": "Embed a FormNX form, survey or quiz — inline with auto-height, or as a popup.",
 	"keywords": [ "form", "survey", "quiz", "contact", "formnx" ],
-	"textdomain": "formnx",
+	"textdomain": "formnx-form-builder-embed",
 	"supports": {
 		"html": false,
 		"align": [ "wide", "full" ]

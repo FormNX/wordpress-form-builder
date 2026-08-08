@@ -50,7 +50,7 @@ class Formnx_Block {
 				'type'        => isset( $attributes['embedType'] ) ? $attributes['embedType'] : 'inline',
 				'height_mode' => isset( $attributes['heightMode'] ) ? $attributes['heightMode'] : 'auto',
 				'height'      => isset( $attributes['height'] ) ? $attributes['height'] : 700,
-				'button_text' => ! empty( $attributes['buttonText'] ) ? $attributes['buttonText'] : __( 'Open form', 'formnx' ),
+				'button_text' => ! empty( $attributes['buttonText'] ) ? $attributes['buttonText'] : __( 'Open form', 'formnx-form-builder-embed' ),
 				'trigger'     => isset( $attributes['popupTrigger'] ) ? $attributes['popupTrigger'] : 'button',
 				'delay'       => isset( $attributes['popupDelay'] ) ? $attributes['popupDelay'] : 4,
 				'scroll'      => isset( $attributes['popupScroll'] ) ? $attributes['popupScroll'] : 60,

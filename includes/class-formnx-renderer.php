@@ -103,7 +103,7 @@ class Formnx_Renderer {
 				'type'        => 'inline',
 				'height_mode' => 'auto',
 				'height'      => 700,
-				'button_text' => __( 'Open form', 'formnx' ),
+				'button_text' => __( 'Open form', 'formnx-form-builder-embed' ),
 				'trigger'     => 'button',
 				'delay'       => 4,
 				'scroll'      => 60,
@@ -118,7 +118,7 @@ class Formnx_Renderer {
 			if ( current_user_can( 'edit_posts' ) ) {
 				return '<p class="formnx-error">' . sprintf(
 					/* translators: %s: example form URL */
-					esc_html__( 'FormNX: please set a valid FormNX form URL (e.g. %s/f/your-form).', 'formnx' ),
+					esc_html__( 'FormNX: please set a valid FormNX form URL (e.g. %s/f/your-form).', 'formnx-form-builder-embed' ),
 					esc_html( untrailingslashit( FORMNX_FORM_URL ) )
 				) . '</p>';
 			}
@@ -172,7 +172,7 @@ class Formnx_Renderer {
 			'<iframe id="%1$s" src="%2$s" title="%3$s" style="%4$s" loading="lazy" allow="camera; microphone"></iframe>',
 			esc_attr( $id ),
 			esc_url( $src ),
-			esc_attr__( 'FormNX form', 'formnx' ),
+			esc_attr__( 'FormNX form', 'formnx-form-builder-embed' ),
 			esc_attr( $style )
 		);
 	}

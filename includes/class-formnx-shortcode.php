@@ -30,7 +30,7 @@ class Formnx_Shortcode {
 				'type'       => 'inline',
 				// "auto" (default) or a pixel number, e.g. height="900".
 				'height'     => 'auto',
-				'text'       => __( 'Open form', 'formnx' ),
+				'text'       => __( 'Open form', 'formnx-form-builder-embed' ),
 				'trigger'    => 'button',
 				'delay'      => 4,
 				'scroll'     => 60,

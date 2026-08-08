@@ -10,7 +10,7 @@
  * Author URI:        https://formnx.com
  * License:           GPLv3
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       formnx
+ * Text Domain:       formnx-form-builder-embed
  *
  * @package FormNX
  */

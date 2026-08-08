@@ -1,4 +1,4 @@
-/* synced from form-gen-ai (resources/js/formnx-popup.js) @ 63b49fd3 — do not edit here; run npm run sync-embed */
+/* synced from form-gen-ai (resources/js/formnx-popup.js) @ de7a0328 — do not edit here; run npm run sync-embed */
 /**
  * formnx-popup.js — FormNX hosted popup embed script.
  *

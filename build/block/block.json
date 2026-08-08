@@ -13,7 +13,7 @@
     "contact",
     "formnx"
   ],
-  "textdomain": "formnx",
+  "textdomain": "formnx-form-builder-embed",
   "supports": {
     "html": false,
     "align": [

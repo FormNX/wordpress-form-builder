@@ -82,15 +82,15 @@ export default function Edit( { attributes, setAttributes } ) {
 		return (
 			<div { ...blockProps }>
 				<Placeholder
-					label={ __( 'FormNX Form', 'formnx' ) }
+					label={ __( 'FormNX Form', 'formnx-form-builder-embed' ) }
 					instructions={ __(
 						'Paste the public link of your FormNX form (Publish tab → Link).',
-						'formnx'
+						'formnx-form-builder-embed'
 					) }
 				>
 					{ urlError && (
 						<Notice status="error" isDismissible={ false }>
-							{ __( 'That does not look like a FormNX form URL. Example:', 'formnx' ) }{ ' ' }
+							{ __( 'That does not look like a FormNX form URL. Example:', 'formnx-form-builder-embed' ) }{ ' ' }
 							{ EXAMPLE_URL }
 						</Notice>
 					) }
@@ -108,7 +108,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							} }
 						/>
 						<Button variant="primary" onClick={ applyUrl }>
-							{ __( 'Embed form', 'formnx' ) }
+							{ __( 'Embed form', 'formnx-form-builder-embed' ) }
 						</Button>
 					</div>
 				</Placeholder>
@@ -126,38 +126,38 @@ export default function Edit( { attributes, setAttributes } ) {
 							setIsEditingUrl( true );
 						} }
 					>
-						{ __( 'Change URL', 'formnx' ) }
+						{ __( 'Change URL', 'formnx-form-builder-embed' ) }
 					</ToolbarButton>
 				</ToolbarGroup>
 			</BlockControls>
 
 			<InspectorControls>
-				<PanelBody title={ __( 'Embed', 'formnx' ) }>
+				<PanelBody title={ __( 'Embed', 'formnx-form-builder-embed' ) }>
 					<SelectControl
 						__nextHasNoMarginBottom
-						label={ __( 'Embed type', 'formnx' ) }
+						label={ __( 'Embed type', 'formnx-form-builder-embed' ) }
 						value={ embedType }
 						options={ [
-							{ label: __( 'Inline', 'formnx' ), value: 'inline' },
-							{ label: __( 'Popup', 'formnx' ), value: 'popup' },
+							{ label: __( 'Inline', 'formnx-form-builder-embed' ), value: 'inline' },
+							{ label: __( 'Popup', 'formnx-form-builder-embed' ), value: 'popup' },
 						] }
 						onChange={ ( value ) => setAttributes( { embedType: value } ) }
 					/>
 					{ 'inline' === embedType && (
 						<SelectControl
 							__nextHasNoMarginBottom
-							label={ __( 'Height', 'formnx' ) }
+							label={ __( 'Height', 'formnx-form-builder-embed' ) }
 							value={ heightMode }
 							options={ [
-								{ label: __( 'Auto (resize to content)', 'formnx' ), value: 'auto' },
-								{ label: __( 'Fixed', 'formnx' ), value: 'fixed' },
+								{ label: __( 'Auto (resize to content)', 'formnx-form-builder-embed' ), value: 'auto' },
+								{ label: __( 'Fixed', 'formnx-form-builder-embed' ), value: 'fixed' },
 							] }
 							onChange={ ( value ) => setAttributes( { heightMode: value } ) }
 						/>
 					) }
 					{ 'inline' === embedType && 'fixed' === heightMode && (
 						<NumberControl
-							label={ __( 'Height (px)', 'formnx' ) }
+							label={ __( 'Height (px)', 'formnx-form-builder-embed' ) }
 							value={ height }
 							min={ 100 }
 							onChange={ ( value ) =>
@@ -168,31 +168,31 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				{ 'popup' === embedType && (
-					<PanelBody title={ __( 'Popup options', 'formnx' ) }>
+					<PanelBody title={ __( 'Popup options', 'formnx-form-builder-embed' ) }>
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Open with a button', 'formnx' ) }
+							label={ __( 'Open with a button', 'formnx-form-builder-embed' ) }
 							checked={ triggers.includes( 'button' ) }
 							onChange={ () => toggleTrigger( 'button' ) }
 						/>
 						{ triggers.includes( 'button' ) && (
 							<TextControl
 								__nextHasNoMarginBottom
-								label={ __( 'Button text', 'formnx' ) }
+								label={ __( 'Button text', 'formnx-form-builder-embed' ) }
 								value={ buttonText }
-								placeholder={ __( 'Open form', 'formnx' ) }
+								placeholder={ __( 'Open form', 'formnx-form-builder-embed' ) }
 								onChange={ ( value ) => setAttributes( { buttonText: value } ) }
 							/>
 						) }
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Open automatically after a delay', 'formnx' ) }
+							label={ __( 'Open automatically after a delay', 'formnx-form-builder-embed' ) }
 							checked={ triggers.includes( 'delayed' ) }
 							onChange={ () => toggleTrigger( 'delayed' ) }
 						/>
 						{ triggers.includes( 'delayed' ) && (
 							<NumberControl
-								label={ __( 'Delay (seconds)', 'formnx' ) }
+								label={ __( 'Delay (seconds)', 'formnx-form-builder-embed' ) }
 								value={ popupDelay }
 								min={ 0 }
 								onChange={ ( value ) =>
@@ -202,13 +202,13 @@ export default function Edit( { attributes, setAttributes } ) {
 						) }
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Open on scroll', 'formnx' ) }
+							label={ __( 'Open on scroll', 'formnx-form-builder-embed' ) }
 							checked={ triggers.includes( 'scroll' ) }
 							onChange={ () => toggleTrigger( 'scroll' ) }
 						/>
 						{ triggers.includes( 'scroll' ) && (
 							<NumberControl
-								label={ __( 'Scroll depth (%)', 'formnx' ) }
+								label={ __( 'Scroll depth (%)', 'formnx-form-builder-embed' ) }
 								value={ popupScroll }
 								min={ 1 }
 								max={ 100 }
@@ -219,19 +219,19 @@ export default function Edit( { attributes, setAttributes } ) {
 						) }
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Open on exit intent', 'formnx' ) }
+							label={ __( 'Open on exit intent', 'formnx-form-builder-embed' ) }
 							checked={ triggers.includes( 'exit' ) }
 							onChange={ () => toggleTrigger( 'exit' ) }
 						/>
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Fullscreen popup', 'formnx' ) }
+							label={ __( 'Fullscreen popup', 'formnx-form-builder-embed' ) }
 							checked={ popupFullscreen }
 							onChange={ ( value ) => setAttributes( { popupFullscreen: value } ) }
 						/>
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Hide close button', 'formnx' ) }
+							label={ __( 'Hide close button', 'formnx-form-builder-embed' ) }
 							checked={ popupHideClose }
 							onChange={ ( value ) => setAttributes( { popupHideClose: value } ) }
 						/>
@@ -243,13 +243,13 @@ export default function Edit( { attributes, setAttributes } ) {
 				<div className="formnx-block__popup-preview">
 					{ triggers.includes( 'button' ) ? (
 						<button type="button" className="formnx-popup-button" disabled>
-							{ buttonText || __( 'Open form', 'formnx' ) }
+							{ buttonText || __( 'Open form', 'formnx-form-builder-embed' ) }
 						</button>
 					) : (
 						<div className="formnx-block__popup-note">
 							{ __(
 								'Popup opens automatically (no visible button on the page).',
-								'formnx'
+								'formnx-form-builder-embed'
 							) }
 						</div>
 					) }
@@ -258,7 +258,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				<Disabled>
 					<iframe
 						src={ previewSrc( formUrl ) }
-						title={ __( 'FormNX form preview', 'formnx' ) }
+						title={ __( 'FormNX form preview', 'formnx-form-builder-embed' ) }
 						style={ {
 							width: '100%',
 							border: 0,

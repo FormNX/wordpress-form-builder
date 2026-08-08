@@ -16,9 +16,9 @@
 		"build": "npm run sync-embed && wp-scripts build",
 		"start": "wp-scripts start",
 		"sync-embed": "bash bin/sync-embed.sh",
-		"plugin-zip": "rm -rf dist formnx.zip && mkdir -p dist/formnx && rsync -a --exclude-from=.distignore ./ dist/formnx/ && (cd dist && zip -rq ../formnx.zip formnx) && rm -rf dist && echo 'formnx.zip ready'",
+		"plugin-zip": "rm -rf dist formnx.zip && mkdir -p dist/formnx-form-builder-embed && rsync -a --exclude-from=.distignore ./ dist/formnx-form-builder-embed/ && (cd dist && zip -rq ../formnx.zip formnx-form-builder-embed) && rm -rf dist && echo 'formnx.zip ready'",
 		"lint:js": "wp-scripts lint-js src",
-		"make-pot": "wp i18n make-pot . languages/formnx.pot --exclude=node_modules,build"
+		"make-pot": "wp i18n make-pot . languages/formnx-form-builder-embed.pot --exclude=node_modules,build"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^30.0.0"
