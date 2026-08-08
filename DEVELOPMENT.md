@@ -40,7 +40,7 @@ Allowed embed hosts derive from these constants plus the `formnx_allowed_hosts` 
 
 ## Pre-release checklist
 
-1. Bump the version in `formnx.php` (header + `FORMNX_VERSION`), `readme.txt` (Stable tag + changelog), `src/block/block.json`, `package.json`.
+1. Bump the version in `formnx-form-builder-embed.php` (header + `FORMNX_VERSION`), `readme.txt` (Stable tag + changelog), `src/block/block.json`, `package.json`.
 2. `npm run build` (re-syncs embed scripts + rebuilds the block).
 3. Plugin Check (PCP) on a pristine install of the built zip — zero errors expected. The dev checkout always shows `hidden_files` / `application_detected` notices for repo tooling; those files are excluded from the zip.
 4. Tag `vX.Y.Z` and push the tag.
