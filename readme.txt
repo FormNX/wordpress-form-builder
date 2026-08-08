@@ -70,6 +70,15 @@ Extras: near-fullscreen mode, optional hidden close button, Esc / overlay-click 
 
 You need a FormNX account to create forms — the [free plan](https://formnx.com) is enough to get started.
 
+== Source Code & Build Tools ==
+
+The complete, human-readable source code of this plugin is publicly available at:
+https://github.com/FormNX/wordpress-form-builder
+
+* `build/block/index.js` (the compiled Gutenberg editor script) is built from the uncompiled source in the repository's `src/block/` directory (`edit.js`, `index.js`, `block.json`, `editor.scss`) using the standard **@wordpress/scripts** (webpack) toolchain. To rebuild: `npm install && npm run build`. Full build documentation lives in the repository's `DEVELOPMENT.md`.
+* `assets/js/formnx-widget.js` and `assets/js/formnx-popup.js` are first-party, unminified, human-readable scripts (also in the repository).
+* **Bundled third-party library:** `assets/js/iframe-resizer.parent.js` is iframe-resizer v5.5.9 (parent-window script) by David J. Bradshaw, licensed GPLv3 — source repository: https://github.com/davidjbradshaw/iframe-resizer
+
 == External Services ==
 
 This plugin embeds forms hosted by the FormNX service.

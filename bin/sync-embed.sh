@@ -20,14 +20,18 @@ fi
 SHA=$(git -C "$REPO" rev-parse --short HEAD)
 
 sync_one() {
-	local src="$1" dst="$2"
+	local src="$1" dst="$2" extra="${3:-}"
 	{
+		[ -n "$extra" ] && echo "$extra"
 		echo "/* synced from form-gen-ai ($src) @ $SHA — do not edit here; run npm run sync-embed */"
 		cat "$REPO/$src"
 	} > "$DEST/$dst"
 	echo "synced $src -> assets/js/$dst"
 }
 
-sync_one "public/js/iframeResizer.js" "iframe-resizer.parent.js"
+# Third-party attribution required by WP.org guideline 4 (source must be findable).
+IR_VERSION=$(grep -o '"@iframe-resizer/parent": "[^"]*"' "$REPO/package.json" | grep -o '[0-9][0-9.]*' || echo "5")
+sync_one "public/js/iframeResizer.js" "iframe-resizer.parent.js" \
+	"/*! iframe-resizer v$IR_VERSION (parent) — (c) David J. Bradshaw — GPLv3 — source: https://github.com/davidjbradshaw/iframe-resizer */"
 sync_one "resources/js/widget.js" "formnx-widget.js"
 sync_one "resources/js/formnx-popup.js" "formnx-popup.js"
