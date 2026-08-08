@@ -24,7 +24,7 @@ define( 'FORMNX_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 /*
  * Service URLs. Both can be overridden in wp-config.php for local development,
- * e.g. define( 'FORMNX_FORM_URL', 'http://fill.form-gen-ai.test' );
+ * e.g. define( 'FORMNX_FORM_URL', 'http://formnx.test' );
  */
 if ( ! defined( 'FORMNX_FORM_URL' ) ) {
 	define( 'FORMNX_FORM_URL', 'https://fill.formnx.com' ); // Host that serves the public forms.

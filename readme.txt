@@ -78,7 +78,7 @@ This plugin embeds forms hosted by the FormNX service.
 * When a visitor submits an embedded form, the submission is sent to and stored by FormNX — not in your WordPress database.
 * The plugin itself sends no data to FormNX from your server and stores nothing about your visitors.
 
-FormNX is operated by FormNX. [Terms of Service](https://formnx.com/details/terms-of-services) · [Privacy Policy](https://formnx.com/details/privacy-policy)
+FormNX is operated by FormNX. [Terms of Service](https://formnx.com/terms) · [Privacy Policy](https://formnx.com/privacy)
 
 == Installation ==
 
