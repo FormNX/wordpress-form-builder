@@ -1,8 +1,12 @@
 /* FormNX embed styles — loaded only on pages that render a popup button. */
 
-.formnx-popup-button {
+/*
+ * Fallback look for themes that do not style buttons. :where() has zero
+ * specificity, so the theme's own button style (wp-element-button) always wins.
+ */
+:where(.formnx-popup-button) {
 	display: inline-block;
-	background: #0070f3;
+	background: #126b75;
 	color: #fff;
 	border: 0;
 	border-radius: 8px;
@@ -13,9 +17,8 @@
 	transition: background 0.15s ease;
 }
 
-.formnx-popup-button:hover,
-.formnx-popup-button:focus {
-	background: #005ac1;
+:where(.formnx-popup-button:hover, .formnx-popup-button:focus) {
+	background: #0e565e;
 	color: #fff;
 }
 

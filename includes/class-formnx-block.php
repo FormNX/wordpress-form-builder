@@ -24,7 +24,8 @@ class Formnx_Block {
 		);
 
 		// Expose service config to the editor so a FORMNX_FORM_URL override in
-		// wp-config.php is respected by the URL validation / placeholder there.
+		// wp-config.php is respected by the URL validation / placeholder there,
+		// and the popup button preview matches the front end.
 		if ( $block && ! empty( $block->editor_script_handles ) ) {
 			wp_localize_script(
 				$block->editor_script_handles[0],
@@ -32,6 +33,7 @@ class Formnx_Block {
 				array(
 					'formUrl'      => untrailingslashit( FORMNX_FORM_URL ),
 					'allowedHosts' => Formnx_Renderer::allowed_hosts(),
+					'buttonClass'  => Formnx_Renderer::button_class(),
 				)
 			);
 		}

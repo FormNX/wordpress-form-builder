@@ -11,19 +11,19 @@ Embed your [FormNX](https://formnx.com) forms, surveys, quizzes and order forms 
 
 ## 🚀 Quick start
 
-1. Install the plugin — grab `formnx.zip` from the [latest release](../../releases/latest) and upload it via **Plugins → Add New → Upload** (WordPress.org listing coming soon).
-2. In FormNX, open your form's **Publish** tab and copy the form **Link**.
+1. Install the plugin — search for **FormNX** under **Plugins → Add New** ([WordPress.org listing](https://wordpress.org/plugins/formnx-form-builder-embed/)), or grab `formnx.zip` from the [latest release](../../releases/latest) and upload it via **Plugins → Add New → Upload**.
+2. In FormNX, open your form's **Share** tab and copy the form link.
 3. Add the **FormNX Form** block (or shortcode / Elementor widget) to any page and paste the link. Done.
 
 You need a FormNX account to create forms — the [free plan](https://formnx.com) is enough to get started.
 
 ## ✨ FormNX features at a glance
 
-FormNX is a full no-code form builder — this plugin brings everything it can do onto your WordPress site.
+FormNX is a full no-code form builder — this plugin brings everything it can do onto your WordPress site. Some features, such as removing FormNX branding, need a [paid plan](https://formnx.com/price).
 
 | Feature | What you get |
 | --- | --- |
-| 🧩 **40 field types & layout blocks** | From text and dropdowns to e-signature, file upload, camera capture, voice recorder and calculations — [full list below](#-all-40-field-types) |
+| 🧩 **35+ field types** | From text and dropdowns to e-signature, file upload, camera capture, voice recorder and calculations — [full list below](#-all-field-types) |
 | 📄 **One-page & multi-page forms** | Page breaks, progress bar, welcome & thank-you pages (with QR / barcode reference) |
 | 🔀 **Conditional logic** | Show or hide fields and blocks based on previous answers |
 | 🛡️ **Spam protection** | One-click Google reCAPTCHA, invisible honeypot, disposable-email blocking, duplicate check, email OTP |
@@ -37,8 +37,8 @@ FormNX is a full no-code form builder — this plugin brings everything it can d
 | 🔗 **Integrations** | Google Sheets, Mailchimp, Slack, Discord, webhooks, Zapier, Make |
 | ⚡ **And more** | 1,000+ templates, AI form generation, white-label, custom CSS/JS |
 
-<details id="-all-40-field-types">
-<summary>📋 <b>See all 40 field types & layout blocks</b></summary>
+<details id="-all-field-types">
+<summary>📋 <b>See all field types & layout blocks</b></summary>
 
 - **Basic** — short text, long text, number, date & time, color picker
 - **Contact info** — name, full name (prefix/first/middle/last/suffix), address (with autocomplete), email, phone, website
@@ -53,7 +53,7 @@ FormNX is a full no-code form builder — this plugin brings everything it can d
 
 1. **Gutenberg block** — search "FormNX", paste your form link, get a live preview right in the editor. Toolbar *Change URL* button, wide/full alignment.
 2. **Shortcode** — works in the Classic Editor and any builder with a shortcode/text element (Divi, WPBakery, Beaver Builder…).
-3. **Elementor widget** — a native "FormNX Form" widget with the same controls.
+3. **Elementor widget** — a native "FormNX Form" widget with inline, popup and height controls. Popups open from a button.
 
 ```text
 [formnx url="…"]                                            inline, auto-height
@@ -78,12 +78,12 @@ FormNX is a full no-code form builder — this plugin brings everything it can d
 - Post-submit redirects set in FormNX work correctly from inside the embed.
 - Plays nicely with lazy-loading and caching plugins (Smush, LiteSpeed, WP Rocket).
 - Scripts load only on pages that actually contain a form.
-- The plugin tracks nothing and stores nothing about your visitors — submissions go straight to your FormNX account.
+- The plugin adds no analytics or tracking of its own. It only passes campaign tags (UTM, gclid and similar) from the page address to your form. Submissions go straight to your FormNX account.
 
 ## ❓ FAQ
 
 **My embedded form shows "Not Found" (404).**
-If the form uses FormNX's *Authorized URLs* setting, add your WordPress site's domain to the form's authorized list (Form Settings → More Settings in FormNX).
+If the form uses FormNX's *Allowed websites* setting, add your WordPress site's domain to its list (in FormNX: Settings → General → Security & access).
 
 **Are submissions stored in WordPress?**
 No — they go straight to your FormNX account, where you can view, export, and integrate them.

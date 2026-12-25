@@ -26,6 +26,7 @@ import { useState } from '@wordpress/element';
 const config = window.formnxBlock || {};
 const ALLOWED_HOSTS = config.allowedHosts || [ 'formnx.com', 'www.formnx.com', 'fill.formnx.com' ];
 const EXAMPLE_URL = ( config.formUrl || 'https://fill.formnx.com' ) + '/f/your-form';
+const BUTTON_CLASS = config.buttonClass || 'formnx-popup-button';
 
 const isValidFormUrl = ( value ) => {
 	try {
@@ -36,8 +37,11 @@ const isValidFormUrl = ( value ) => {
 	}
 };
 
-const previewSrc = ( formUrl ) =>
-	formUrl + ( formUrl.includes( '?' ) ? '&' : '?' ) + 'iframe=true';
+// Drop any #fragment first: parameters added after it never reach the form.
+const previewSrc = ( formUrl ) => {
+	const base = formUrl.split( '#' )[ 0 ];
+	return base + ( base.includes( '?' ) ? '&' : '?' ) + 'iframe=true&fnxEmbed=2';
+};
 
 export default function Edit( { attributes, setAttributes } ) {
 	const {
@@ -84,7 +88,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				<Placeholder
 					label={ __( 'FormNX Form', 'formnx-form-builder-embed' ) }
 					instructions={ __(
-						'Paste the public link of your FormNX form (Publish tab → Link).',
+						'Paste the public link of your FormNX form (Share tab → Copy Link).',
 						'formnx-form-builder-embed'
 					) }
 				>
@@ -242,7 +246,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			{ 'popup' === embedType ? (
 				<div className="formnx-block__popup-preview">
 					{ triggers.includes( 'button' ) ? (
-						<button type="button" className="formnx-popup-button" disabled>
+						<button type="button" className={ BUTTON_CLASS } disabled>
 							{ buttonText || __( 'Open form', 'formnx-form-builder-embed' ) }
 						</button>
 					) : (

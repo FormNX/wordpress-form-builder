@@ -1,3 +1,6 @@
+// Same button fallback as the front end.
+@use "../../assets/css/formnx";
+
 .formnx-block {
 	&__url-row {
 		display: flex;
@@ -14,15 +17,6 @@
 		border: 1px dashed #ccc;
 		border-radius: 4px;
 		text-align: center;
-
-		.formnx-popup-button {
-			background: #0070f3;
-			color: #fff;
-			border: 0;
-			border-radius: 8px;
-			padding: 12px 24px;
-			font-size: 16px;
-		}
 	}
 
 	&__popup-note {

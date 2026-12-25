@@ -6,7 +6,7 @@
  * delegate here, so the embed contract lives in exactly one place. The markup
  * mirrors the snippet FormNX itself generates (EmbedCode.vue):
  *
- *   <iframe id="formnx-{slug}-{rand}" src="{url}?iframe=true"
+ *   <iframe id="formnx-{slug}-{rand}" src="{url}?iframe=true&fnxEmbed=2&fnxDynamicHeight=1"
  *           style="width:1px;min-width:100%;border:0"> + iframe-resizer + widget.js
  *
  * @package FormNX
@@ -15,6 +15,12 @@
 defined( 'ABSPATH' ) || exit;
 
 class Formnx_Renderer {
+
+	/**
+	 * Embed layout version sent to the form page as fnxEmbed. Forms still on FormNX's older
+	 * design ignore it.
+	 */
+	const EMBED_VERSION = '2';
 
 	/**
 	 * Hosts a form URL may point at. Derived from the service constants so a
@@ -38,6 +44,18 @@ class Formnx_Renderer {
 		 * @param string[] $hosts Allowed host names.
 		 */
 		return apply_filters( 'formnx_allowed_hosts', array_values( array_unique( $hosts ) ) );
+	}
+
+	/**
+	 * CSS classes of the popup button. wp-element-button makes it follow the
+	 * button style of themes with a theme.json. Classic themes style the plain
+	 * <button> element instead, and there WordPress's own wp-element-button rule
+	 * (dark grey) would override the theme, so the class is left out.
+	 *
+	 * @return string
+	 */
+	public static function button_class() {
+		return 'formnx-popup-button' . ( wp_theme_has_theme_json() ? ' wp-element-button' : '' );
 	}
 
 	/**
@@ -133,7 +151,8 @@ class Formnx_Renderer {
 
 	/**
 	 * Validate and normalise a form URL: must parse and point at an allowed
-	 * FormNX host.
+	 * FormNX host. The #fragment is dropped: scripts append parameters to the
+	 * end of the URL, and anything after a # never reaches the form.
 	 *
 	 * @param string $url Raw URL.
 	 * @return string|false Clean URL or false.
@@ -143,6 +162,7 @@ class Formnx_Renderer {
 		if ( ! $url ) {
 			return false;
 		}
+		$url  = explode( '#', $url, 2 )[0];
 		$host = wp_parse_url( $url, PHP_URL_HOST );
 		if ( ! $host || ! in_array( strtolower( $host ), self::allowed_hosts(), true ) ) {
 			return false;
@@ -155,10 +175,20 @@ class Formnx_Renderer {
 	 * is a plain iframe with zero JS.
 	 */
 	private static function render_inline( $url, $args ) {
-		$src = add_query_arg( 'iframe', 'true', $url );
+		$is_fixed = 'fixed' === $args['height_mode'];
+		// fnxDynamicHeight=0 tells formnx-widget.js to leave this frame's height alone when an
+		// auto-height form is on the same page.
+		$src = add_query_arg(
+			array(
+				'iframe'           => 'true',
+				'fnxEmbed'         => self::EMBED_VERSION,
+				'fnxDynamicHeight' => $is_fixed ? '0' : '1',
+			),
+			$url
+		);
 		$id  = 'formnx-' . self::slug_from_url( $url ) . '-' . wp_rand( 10000000, 99999999 );
 
-		if ( 'fixed' === $args['height_mode'] ) {
+		if ( $is_fixed ) {
 			$height = max( 100, (int) $args['height'] );
 			$style  = 'width:100%;border:0;height:' . $height . 'px;';
 		} else {
@@ -192,7 +222,8 @@ class Formnx_Renderer {
 		}
 
 		$attrs = array(
-			'data-formnx'         => $url,
+			// formnx-popup.js adds iframe=true; fnxEmbed=2 makes the box fit the form and fill the screen on phones.
+			'data-formnx'         => add_query_arg( 'fnxEmbed', self::EMBED_VERSION, $url ),
 			'data-formnx-trigger' => implode( ',', $triggers ),
 		);
 		if ( in_array( 'delayed', $triggers, true ) ) {
@@ -223,7 +254,8 @@ class Formnx_Renderer {
 		wp_enqueue_style( 'formnx-embed' );
 
 		return sprintf(
-			'<button type="button" class="formnx-popup-button"%s>%s</button>',
+			'<button type="button" class="%s"%s>%s</button>',
+			esc_attr( self::button_class() ),
 			$attr_html,
 			esc_html( $args['button_text'] )
 		);

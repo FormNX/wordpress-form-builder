@@ -42,7 +42,7 @@ class Formnx_Elementor_Widget extends \Elementor\Widget_Base {
 				'label'       => __( 'Form URL', 'formnx-form-builder-embed' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'placeholder' => untrailingslashit( FORMNX_FORM_URL ) . '/f/your-form',
-				'description' => __( 'Paste the public link of your FormNX form (Publish → Link).', 'formnx-form-builder-embed' ),
+				'description' => __( 'Paste the public link of your FormNX form (Share tab → Copy Link).', 'formnx-form-builder-embed' ),
 				'label_block' => true,
 			)
 		);

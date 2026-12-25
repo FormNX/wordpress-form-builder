@@ -2,9 +2,9 @@
 Contributors: formnx
 Tags: forms, form builder, contact form, surveys, elementor
 Requires at least: 6.2
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -16,9 +16,9 @@ Embed your FormNX forms, surveys and quizzes in WordPress — Gutenberg block, s
 
 = FormNX features at a glance =
 
-FormNX is a full no-code form builder — this plugin brings everything it can do onto your WordPress site.
+FormNX is a full no-code form builder — this plugin brings everything it can do onto your WordPress site. Some features, such as removing FormNX branding, need a [paid plan](https://formnx.com/price).
 
-* **40 field types & layout blocks** — short & long text, email, phone, website, full name, address, dropdown, radio, checkbox, toggle, star rating, NPS / scale rating, range slider, input table (matrix), date & time, color picker, file & image upload, e-signature, camera photo capture, voice recorder, calculation fields, terms & GDPR consent, headings, rich text, HTML, image, YouTube, iframe, PDF embed, countdown, page break, and more.
+* **35+ field types** — short & long text, email, phone, website, full name, address, dropdown, radio, checkbox, toggle, star rating, NPS / scale rating, range slider, input table (matrix), date & time, color picker, file & image upload, e-signature, camera photo capture, voice recorder, calculation fields, terms & GDPR consent, headings, rich text, HTML, image, YouTube, iframe, PDF embed, countdown, page break, and more.
 * **One-page & multi-page forms** — page breaks, optional progress bar, welcome and thank-you pages (message or redirect, with QR code / barcode of the submission reference number).
 * **Conditional logic** — show or hide fields and blocks based on previous answers.
 * **Spam protection, built in** — Google reCAPTCHA with one-click enable (no API keys to configure), an always-on invisible honeypot, disposable-email blocking, duplicate submission check (by IP or by any field), and email OTP verification.
@@ -45,7 +45,7 @@ FormNX is a full no-code form builder — this plugin brings everything it can d
 
 **Popup embeds**
 
-Open the form in a centered modal instead of inline. Triggers can be combined:
+Open the form in a centered modal instead of inline. Triggers can be combined in the block and the shortcode. The Elementor widget opens popups from a button.
 
 * **Button** — a customizable button (your own text) that visitors click.
 * **Time delay** — opens automatically N seconds after the page loads.
@@ -66,7 +66,7 @@ Extras: near-fullscreen mode, optional hidden close button, Esc / overlay-click 
 * Post-submit redirects set up in FormNX work correctly from inside the embed.
 * Plays nicely with lazy-loading and caching plugins (Smush, LiteSpeed, WP Rocket).
 * Loads its scripts only on pages that actually contain a form.
-* Nothing is tracked and no data is collected by the plugin itself.
+* The plugin adds no analytics or tracking of its own. It only passes campaign tags (UTM, gclid and similar) from the page address to your form, so you can see where a submission came from.
 
 You need a FormNX account to create forms — the [free plan](https://formnx.com) is enough to get started.
 
@@ -84,15 +84,16 @@ https://github.com/FormNX/wordpress-form-builder
 This plugin embeds forms hosted by the FormNX service.
 
 * When a page containing an embed is viewed, the visitor's browser loads the form in an iframe from formnx.com / fill.formnx.com. As with any embedded content, FormNX receives the standard browser request data (IP address, user agent, and the embedding page's address as referrer).
+* If the embedding page's address contains campaign or ad-click parameters (utm_*, gclid, fbclid and similar), they are passed to the form and saved with the submission. No other parameters are sent.
 * When a visitor submits an embedded form, the submission is sent to and stored by FormNX — not in your WordPress database.
 * The plugin itself sends no data to FormNX from your server and stores nothing about your visitors.
 
-FormNX is operated by FormNX. [Terms of Service](https://formnx.com/terms) · [Privacy Policy](https://formnx.com/privacy)
+The form service is provided by FormNX (https://formnx.com). [Terms of Service](https://formnx.com/terms) · [Privacy Policy](https://formnx.com/privacy)
 
 == Installation ==
 
 1. Install and activate the plugin.
-2. In FormNX, open your form's **Publish** tab and copy the form **Link**.
+2. In FormNX, open your form's **Share** tab and copy the form link.
 3. Add the **FormNX Form** block (or the shortcode / Elementor widget) to a page and paste the link.
 
 == Frequently Asked Questions ==
@@ -103,7 +104,7 @@ Yes — forms are created at [formnx.com](https://formnx.com). The free plan is 
 
 = My embedded form shows "Not Found" (404) =
 
-If the form uses FormNX's **Authorized URLs** setting, your WordPress site's domain must be added to the form's authorized list (Form Settings → More Settings in FormNX).
+If the form uses FormNX's **Allowed websites** setting, add your WordPress site's domain to its list (in FormNX: Settings → General → Security & access).
 
 = Are submissions stored in WordPress? =
 
@@ -127,10 +128,23 @@ Elementor gets a native widget. Every other builder works through the `[formnx]`
 
 == Changelog ==
 
+= 1.0.1 =
+* Popups now fit the height and background colour of the form, and fill the screen on phones.
+* Campaign and ad-click parameters (UTM tags, gclid, fbclid and similar) on your page are now saved with the submission.
+* Changing page in a multi-page form keeps the form in view below a sticky site header.
+* A fixed-height form keeps its height when an auto-height form is on the same page.
+* The popup button now follows your theme's button style. **Existing popup buttons may change colour after this update.** To keep your own colour, style `.formnx-popup-button` in your theme's CSS.
+* Fixed: popup settings and the editor preview now work with form links that contain a # part.
+* New FormNX icon for the block.
+* Tested with WordPress 7.2.
+
 = 1.0.0 =
 * Initial release: Gutenberg block, [formnx] shortcode, Elementor widget, inline auto-height / fixed-height embeds, popup with button, delay, scroll and exit-intent triggers.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Better popups on phones, campaign tracking for embedded forms, and WordPress 7.2 support. Popup buttons now follow your theme's button style, so their colour may change.
 
 = 1.0.0 =
 Initial release.

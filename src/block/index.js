@@ -3,12 +3,14 @@ import metadata from './block.json';
 import Edit from './edit';
 import './editor.scss';
 
+// FormNX logo mark (48x48). The wider viewBox adds the padding other block icons have.
 const icon = (
-	<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-		<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
-		<line x1="7" y1="8.5" x2="17" y2="8.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-		<line x1="7" y1="12" x2="17" y2="12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-		<line x1="7" y1="15.5" x2="12" y2="15.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+	<svg viewBox="-6 -6 60 60" xmlns="http://www.w3.org/2000/svg">
+		<path
+			fill="currentColor"
+			fillRule="evenodd"
+			d="M11 0h26a11 11 0 0 1 11 11v26a11 11 0 0 1-11 11h-26a11 11 0 0 1-11-11v-26a11 11 0 0 1 11-11zM13 9h22a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-22a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5zM14.5 13h0a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-0a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5zM13 29h10a5 5 0 0 1 5 5v0a5 5 0 0 1-5 5h-10a5 5 0 0 1-5-5v-0a5 5 0 0 1 5-5z"
+		/>
 	</svg>
 );
 

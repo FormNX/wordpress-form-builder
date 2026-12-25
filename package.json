@@ -1,6 +1,6 @@
 {
 	"name": "formnx-wp-plugin",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"private": true,
 	"description": "FormNX WordPress plugin — build tooling",
 	"files": [
