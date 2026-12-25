@@ -6,6 +6,7 @@
  * Usage:
  *   [formnx url="https://fill.formnx.com/f/contact-abc123"]
  *   [formnx url="..." height="900"]
+ *   [formnx url="..." transparent="true" hide_title="true"]
  *   [formnx url="..." type="popup" text="Contact us" trigger="button,exit"]
  *
  * @package FormNX
@@ -26,16 +27,18 @@ class Formnx_Shortcode {
 	public static function render( $atts ) {
 		$atts = shortcode_atts(
 			array(
-				'url'        => '',
-				'type'       => 'inline',
+				'url'         => '',
+				'type'        => 'inline',
 				// "auto" (default) or a pixel number, e.g. height="900".
-				'height'     => 'auto',
-				'text'       => __( 'Open form', 'formnx-form-builder-embed' ),
-				'trigger'    => 'button',
-				'delay'      => 4,
-				'scroll'     => 60,
-				'fullscreen' => 'false',
-				'close'      => 'true',
+				'height'      => 'auto',
+				'transparent' => 'false',
+				'hide_title'  => 'false',
+				'text'        => __( 'Open form', 'formnx-form-builder-embed' ),
+				'trigger'     => 'button',
+				'delay'       => 4,
+				'scroll'      => 60,
+				'fullscreen'  => 'false',
+				'close'       => 'true',
 			),
 			$atts,
 			'formnx'
@@ -49,6 +52,8 @@ class Formnx_Shortcode {
 				'type'        => 'popup' === strtolower( $atts['type'] ) ? 'popup' : 'inline',
 				'height_mode' => $is_fixed ? 'fixed' : 'auto',
 				'height'      => $is_fixed ? (int) $atts['height'] : 700,
+				'transparent' => $atts['transparent'],
+				'hide_title'  => $atts['hide_title'],
 				'button_text' => $atts['text'],
 				'trigger'     => $atts['trigger'],
 				'delay'       => $atts['delay'],

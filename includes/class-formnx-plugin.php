@@ -23,7 +23,8 @@ class Formnx_Plugin {
 		add_action( 'init', array( 'Formnx_Block', 'register' ) );
 		add_action( 'init', array( 'Formnx_Shortcode', 'register' ) );
 		add_action( 'wp_enqueue_scripts', array( 'Formnx_Assets', 'register_scripts' ) );
-		// Registered only when Elementor is active; the hook simply never fires otherwise.
+		// Elementor only: these hooks simply never fire when Elementor is not active.
 		add_action( 'elementor/widgets/register', array( 'Formnx_Elementor', 'register_widget' ) );
+		add_action( 'elementor/preview/enqueue_scripts', array( 'Formnx_Elementor', 'enqueue_preview_scripts' ) );
 	}
 }

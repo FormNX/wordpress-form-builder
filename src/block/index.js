@@ -1,4 +1,14 @@
+/* eslint-disable jsdoc/check-tag-names -- Babel options, not JSDoc. */
+/*
+ * Classic JSX: the default (automatic) output needs WordPress's react-jsx-runtime
+ * script, which only exists from 6.6. Without it the block is missing on 6.2-6.5.
+ */
+/** @jsxRuntime classic */
+/** @jsx createElement */
+/* eslint-enable jsdoc/check-tag-names */
+
 import { registerBlockType } from '@wordpress/blocks';
+import { createElement } from '@wordpress/element';
 import metadata from './block.json';
 import Edit from './edit';
 import './editor.scss';

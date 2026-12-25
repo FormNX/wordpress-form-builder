@@ -1,4 +1,4 @@
-/* synced from form-gen-ai (resources/js/popupModal.js + resources/js/formnx-popup.js) @ 2be452f0 — do not edit here; run npm run sync-embed */
+/* synced from form-gen-ai (resources/js/popupModal.js + resources/js/formnx-popup.js) @ a6af318f — do not edit here; run npm run sync-embed */
 (function () {
 /**
  * popupModal.js: the FormNX popup box (a dark overlay with the form in an iframe), shared by

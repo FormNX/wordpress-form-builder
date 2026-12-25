@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T09:54:33+00:00\n"
-"Project-Id-Version: FormNX – Embed Forms, Surveys & Quizzes 1.0.1\n"
+"POT-Creation-Date: 2026-12-25T13:30:19+00:00\n"
+"Project-Id-Version: FormNX – Embed Forms, Surveys & Quizzes 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formnx-form-builder-embed\n"
 "X-Domain: formnx-form-builder-embed\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -39,19 +39,19 @@ msgstr ""
 msgid "https://formnx.com"
 msgstr ""
 
-#: includes/class-formnx-block.php:55
-#: includes/class-formnx-elementor-widget.php:96
-#: includes/class-formnx-elementor-widget.php:123
-#: includes/class-formnx-renderer.php:124
-#: includes/class-formnx-shortcode.php:33
-#: src/block/edit.js:187
-#: src/block/edit.js:250
+#: includes/class-formnx-block.php:57
+#: includes/class-formnx-elementor-widget.php:129
+#: includes/class-formnx-elementor-widget.php:249
+#: includes/class-formnx-renderer.php:140
+#: includes/class-formnx-shortcode.php:36
+#: src/block/edit.js:301
+#: src/block/edit.js:404
 msgid "Open form"
 msgstr ""
 
 #: includes/class-formnx-elementor-widget.php:18
 #: includes/class-formnx-elementor-widget.php:36
-#: src/block/edit.js:89
+#: src/block/edit.js:116
 msgid "FormNX Form"
 msgstr ""
 
@@ -60,118 +60,146 @@ msgid "Form URL"
 msgstr ""
 
 #: includes/class-formnx-elementor-widget.php:45
-#: src/block/edit.js:90
+#: src/block/edit.js:117
 msgid "Paste the public link of your FormNX form (Share tab → Copy Link)."
 msgstr ""
 
 #: includes/class-formnx-elementor-widget.php:53
-#: src/block/edit.js:142
+#: src/block/edit.js:172
 msgid "Embed type"
 msgstr ""
 
 #: includes/class-formnx-elementor-widget.php:57
-#: src/block/edit.js:145
+#: src/block/edit.js:179
 msgid "Inline"
 msgstr ""
 
 #: includes/class-formnx-elementor-widget.php:58
-#: src/block/edit.js:146
+#: src/block/edit.js:186
 msgid "Popup"
 msgstr ""
 
 #: includes/class-formnx-elementor-widget.php:66
-#: src/block/edit.js:153
+#: src/block/edit.js:200
 msgid "Height"
 msgstr ""
 
 #: includes/class-formnx-elementor-widget.php:70
-#: src/block/edit.js:156
+#: src/block/edit.js:207
 msgid "Auto (resize to content)"
 msgstr ""
 
 #: includes/class-formnx-elementor-widget.php:71
-#: src/block/edit.js:157
+#: src/block/edit.js:214
 msgid "Fixed"
 msgstr ""
 
 #: includes/class-formnx-elementor-widget.php:80
-#: src/block/edit.js:164
+#: src/block/edit.js:228
 msgid "Height (px)"
 msgstr ""
 
 #: includes/class-formnx-elementor-widget.php:94
-#: src/block/edit.js:185
+#: src/block/edit.js:245
+msgid "Transparent background"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:97
+#: src/block/edit.js:249
+msgid "Your website shows behind the form. Check that the form's text is readable on your page."
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:105
+#: src/block/edit.js:260
+msgid "Hide form title"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:108
+#: src/block/edit.js:264
+msgid "Hides the logo, title and description, for pages that already have a heading. Works with forms on the new look."
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:116
+#: src/block/edit.js:286
+msgid "Open with a button"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:127
+#: src/block/edit.js:296
 msgid "Button text"
 msgstr ""
 
-#: includes/class-formnx-elementor-widget.php:104
-#: src/block/edit.js:232
+#: includes/class-formnx-elementor-widget.php:140
+#: src/block/edit.js:312
+msgid "Open automatically after a delay"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:150
+#: src/block/edit.js:321
+msgid "Delay (seconds)"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:164
+#: src/block/edit.js:336
+msgid "Open on scroll"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:174
+#: src/block/edit.js:345
+msgid "Scroll depth (%)"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:189
+#: src/block/edit.js:362
+msgid "Open on exit intent"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:199
+#: src/block/edit.js:371
 msgid "Fullscreen popup"
 msgstr ""
 
+#: includes/class-formnx-elementor-widget.php:209
+#: src/block/edit.js:382
+msgid "Hide close button"
+msgstr ""
+
+#: includes/class-formnx-elementor-widget.php:268
+#: src/block/edit.js:408
+msgid "Popup opens automatically (no visible button on the page)."
+msgstr ""
+
 #. translators: %s: example form URL
-#: includes/class-formnx-renderer.php:139
+#: includes/class-formnx-renderer.php:156
 #, php-format
 msgid "FormNX: please set a valid FormNX form URL (e.g. %s/f/your-form)."
 msgstr ""
 
-#: includes/class-formnx-renderer.php:205
+#: includes/class-formnx-renderer.php:231
 msgid "FormNX form"
 msgstr ""
 
-#: src/block/edit.js:97
+#: src/block/edit.js:124
 msgid "That does not look like a FormNX form URL. Example:"
 msgstr ""
 
-#: src/block/edit.js:115
+#: src/block/edit.js:145
 msgid "Embed form"
 msgstr ""
 
-#: src/block/edit.js:133
+#: src/block/edit.js:163
 msgid "Change URL"
 msgstr ""
 
-#: src/block/edit.js:139
+#: src/block/edit.js:169
 msgid "Embed"
 msgstr ""
 
-#: src/block/edit.js:175
+#: src/block/edit.js:279
 msgid "Popup options"
 msgstr ""
 
-#: src/block/edit.js:178
-msgid "Open with a button"
-msgstr ""
-
-#: src/block/edit.js:193
-msgid "Open automatically after a delay"
-msgstr ""
-
-#: src/block/edit.js:199
-msgid "Delay (seconds)"
-msgstr ""
-
-#: src/block/edit.js:209
-msgid "Open on scroll"
-msgstr ""
-
-#: src/block/edit.js:215
-msgid "Scroll depth (%)"
-msgstr ""
-
-#: src/block/edit.js:226
-msgid "Open on exit intent"
-msgstr ""
-
-#: src/block/edit.js:238
-msgid "Hide close button"
-msgstr ""
-
-#: src/block/edit.js:254
-msgid "Popup opens automatically (no visible button on the page)."
-msgstr ""
-
-#: src/block/edit.js:265
+#: src/block/edit.js:419
 msgid "FormNX form preview"
 msgstr ""
 

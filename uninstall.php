@@ -1,8 +1,8 @@
 <?php
 /**
- * Uninstall cleanup. v1.0 stores no options; formnx_settings arrives with the
- * connected mode (v1.1) and is removed here so this file never needs a
- * migration.
+ * Uninstall cleanup. The plugin stores no options yet. formnx_settings arrives
+ * with the connected mode in a later version and is removed here so this file
+ * never needs a migration.
  *
  * @package FormNX
  */

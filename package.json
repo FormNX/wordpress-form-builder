@@ -1,10 +1,10 @@
 {
 	"name": "formnx-wp-plugin",
-	"version": "1.0.1",
+	"version": "1.1.0",
 	"private": true,
 	"description": "FormNX WordPress plugin — build tooling",
 	"files": [
-		"formnx.php",
+		"formnx-form-builder-embed.php",
 		"uninstall.php",
 		"readme.txt",
 		"includes",
@@ -18,9 +18,10 @@
 		"sync-embed": "bash bin/sync-embed.sh",
 		"plugin-zip": "rm -rf dist formnx.zip && mkdir -p dist/formnx-form-builder-embed && rsync -a --exclude-from=.distignore ./ dist/formnx-form-builder-embed/ && (cd dist && zip -rq ../formnx.zip formnx-form-builder-embed) && rm -rf dist && echo 'formnx.zip ready'",
 		"lint:js": "wp-scripts lint-js src",
-		"make-pot": "wp i18n make-pot . languages/formnx-form-builder-embed.pot --exclude=node_modules,build"
+		"make-pot": "wp i18n make-pot . languages/formnx-form-builder-embed.pot --exclude=node_modules,build,dist"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^30.0.0"
+		"@wordpress/scripts": "^30.0.0",
+		"typescript": "^5.0.0"
 	}
 }

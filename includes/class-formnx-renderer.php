@@ -97,6 +97,18 @@ class Formnx_Renderer {
 	}
 
 	/**
+	 * `safe_style_css` callback: wp_kses() drops color-scheme by default. Add it
+	 * only around a wp_kses() call on the renderer's own markup.
+	 *
+	 * @param string[] $properties Allowed CSS properties.
+	 * @return string[]
+	 */
+	public static function allow_color_scheme( $properties ) {
+		$properties[] = 'color-scheme';
+		return $properties;
+	}
+
+	/**
 	 * Render an embed.
 	 *
 	 * @param array $args {
@@ -104,6 +116,8 @@ class Formnx_Renderer {
 	 *     @type string $type        'inline' or 'popup'.
 	 *     @type string $height_mode 'auto' or 'fixed' (inline only).
 	 *     @type int    $height      Height in px when $height_mode is 'fixed'.
+	 *     @type bool   $transparent Drop the form's own background (inline only).
+	 *     @type bool   $hide_title  Hide the form's logo, title and description (inline only).
 	 *     @type string $button_text Popup button label.
 	 *     @type string $trigger     Comma list: button,delayed,scroll,exit.
 	 *     @type int    $delay       Seconds for the 'delayed' trigger.
@@ -121,6 +135,8 @@ class Formnx_Renderer {
 				'type'        => 'inline',
 				'height_mode' => 'auto',
 				'height'      => 700,
+				'transparent' => false,
+				'hide_title'  => false,
 				'button_text' => __( 'Open form', 'formnx-form-builder-embed' ),
 				'trigger'     => 'button',
 				'delay'       => 4,
@@ -134,6 +150,7 @@ class Formnx_Renderer {
 		if ( ! $url ) {
 			// Guidance for editors; visitors see nothing rather than a broken embed.
 			if ( current_user_can( 'edit_posts' ) ) {
+				wp_enqueue_style( 'formnx-embed' );
 				return '<p class="formnx-error">' . sprintf(
 					/* translators: %s: example form URL */
 					esc_html__( 'FormNX: please set a valid FormNX form URL (e.g. %s/f/your-form).', 'formnx-form-builder-embed' ),
@@ -178,14 +195,19 @@ class Formnx_Renderer {
 		$is_fixed = 'fixed' === $args['height_mode'];
 		// fnxDynamicHeight=0 tells formnx-widget.js to leave this frame's height alone when an
 		// auto-height form is on the same page.
-		$src = add_query_arg(
-			array(
-				'iframe'           => 'true',
-				'fnxEmbed'         => self::EMBED_VERSION,
-				'fnxDynamicHeight' => $is_fixed ? '0' : '1',
-			),
-			$url
+		$params = array(
+			'iframe'           => 'true',
+			'fnxEmbed'         => self::EMBED_VERSION,
+			'fnxDynamicHeight' => $is_fixed ? '0' : '1',
 		);
+		$is_transparent = filter_var( $args['transparent'], FILTER_VALIDATE_BOOLEAN );
+		if ( $is_transparent ) {
+			$params['fnxTransparentBg'] = '1';
+		}
+		if ( filter_var( $args['hide_title'], FILTER_VALIDATE_BOOLEAN ) ) {
+			$params['fnxHideTitle'] = '1';
+		}
+		$src = add_query_arg( $params, $url );
 		$id  = 'formnx-' . self::slug_from_url( $url ) . '-' . wp_rand( 10000000, 99999999 );
 
 		if ( $is_fixed ) {
@@ -196,6 +218,10 @@ class Formnx_Renderer {
 			$style = 'width:1px;min-width:100%;border:0;';
 			wp_enqueue_script( 'formnx-iframe-resizer' );
 			wp_enqueue_script( 'formnx-widget' );
+		}
+		if ( $is_transparent ) {
+			// A theme that sets color-scheme: dark would make the browser paint the frame white.
+			$style .= 'color-scheme:light;';
 		}
 
 		return sprintf(

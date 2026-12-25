@@ -4,7 +4,7 @@ Tags: forms, form builder, contact form, surveys, elementor
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -36,16 +36,18 @@ FormNX is a full no-code form builder — this plugin brings everything it can d
 
 * **Gutenberg block** — search for "FormNX", paste your form link, and see a live preview right in the editor. The block toolbar has a *Change URL* button to swap forms, and the block supports wide/full alignment.
 * **Shortcode** — `[formnx url="https://fill.formnx.com/f/your-form"]` works in the Classic Editor and in any page builder with a shortcode or text element (Divi, WPBakery, Beaver Builder…).
-* **Elementor widget** — a native "FormNX Form" widget when Elementor is active, with the same inline/popup and height controls.
+* **Elementor widget** — a native "FormNX Form" widget when Elementor is active, with the same options as the block.
 
 **Inline embeds**
 
 * **Auto-height (default)** — the embed continuously resizes itself to the form's content, so there are never scrollbars or cut-off fields, even when conditional logic shows and hides questions mid-fill.
 * **Fixed height** — set an exact pixel height instead; this mode loads zero JavaScript.
+* **Transparent background** — drop the form's own background so your page shows behind it.
+* **Hide form title** — hide the form's logo, title and description when your page already has a heading. Works with forms on FormNX's new look.
 
 **Popup embeds**
 
-Open the form in a centered modal instead of inline. Triggers can be combined in the block and the shortcode. The Elementor widget opens popups from a button.
+Open the form in a centered modal instead of inline. Triggers can be combined:
 
 * **Button** — a customizable button (your own text) that visitors click.
 * **Time delay** — opens automatically N seconds after the page loads.
@@ -58,6 +60,7 @@ Extras: near-fullscreen mode, optional hidden close button, Esc / overlay-click 
 
 * `[formnx url="…"]` — inline, auto-height
 * `[formnx url="…" height="900"]` — inline, fixed 900px
+* `[formnx url="…" transparent="true" hide_title="true"]` — inline, transparent background, no form title
 * `[formnx url="…" type="popup" text="Contact us"]` — popup button
 * `[formnx url="…" type="popup" trigger="button,exit" delay="4" scroll="60" fullscreen="true" close="false"]` — combined triggers with all options
 
@@ -76,7 +79,7 @@ The complete, human-readable source code of this plugin is publicly available at
 https://github.com/FormNX/wordpress-form-builder
 
 * `build/block/index.js` (the compiled Gutenberg editor script) is built from the uncompiled source in the repository's `src/block/` directory (`edit.js`, `index.js`, `block.json`, `editor.scss`) using the standard **@wordpress/scripts** (webpack) toolchain. To rebuild: `npm install && npm run build`. Full build documentation lives in the repository's `DEVELOPMENT.md`.
-* `assets/js/formnx-widget.js` and `assets/js/formnx-popup.js` are first-party, unminified, human-readable scripts (also in the repository).
+* `assets/js/formnx-widget.js`, `assets/js/formnx-popup.js` and `assets/js/elementor-preview.js` are first-party, unminified, human-readable scripts (also in the repository).
 * **Bundled third-party library:** `assets/js/iframe-resizer.parent.js` is iframe-resizer v5.5.9 (parent-window script) by David J. Bradshaw, licensed GPLv3 — source repository: https://github.com/davidjbradshaw/iframe-resizer
 
 == External Services ==
@@ -128,6 +131,13 @@ Elementor gets a native widget. Every other builder works through the `[formnx]`
 
 == Changelog ==
 
+= 1.1.0 =
+* New: **Transparent background** and **Hide form title** options for inline forms, in the block, the shortcode and the Elementor widget.
+* New: the Elementor widget can open a popup after a delay, on scroll or on exit intent, and can hide the close button.
+* Fixed: the block was missing from the editor on WordPress 6.2 to 6.5.
+* Fixed: auto-height forms were cut off in the Elementor editor.
+* Fixed: the "invalid form URL" message for editors is now styled on inline forms.
+
 = 1.0.1 =
 * Popups now fit the height and background colour of the form, and fill the screen on phones.
 * Campaign and ad-click parameters (UTM tags, gclid, fbclid and similar) on your page are now saved with the submission.
@@ -142,6 +152,9 @@ Elementor gets a native widget. Every other builder works through the `[formnx]`
 * Initial release: Gutenberg block, [formnx] shortcode, Elementor widget, inline auto-height / fixed-height embeds, popup with button, delay, scroll and exit-intent triggers.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Transparent background and hide-title options, plus delay, scroll and exit-intent popups in Elementor.
 
 = 1.0.1 =
 Better popups on phones, campaign tracking for embedded forms, and WordPress 7.2 support. Popup buttons now follow your theme's button style, so their colour may change.

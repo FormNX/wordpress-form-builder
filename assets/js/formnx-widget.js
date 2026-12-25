@@ -1,4 +1,4 @@
-/* synced from form-gen-ai (resources/js/widget.js) @ 2be452f0 — do not edit here; run npm run sync-embed */
+/* synced from form-gen-ai (resources/js/widget.js) @ a6af318f — do not edit here; run npm run sync-embed */
 (function() {
     /*
      * Selector for the FormNX form iframes on the embedding page.

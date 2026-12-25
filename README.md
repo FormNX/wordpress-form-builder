@@ -53,11 +53,12 @@ FormNX is a full no-code form builder — this plugin brings everything it can d
 
 1. **Gutenberg block** — search "FormNX", paste your form link, get a live preview right in the editor. Toolbar *Change URL* button, wide/full alignment.
 2. **Shortcode** — works in the Classic Editor and any builder with a shortcode/text element (Divi, WPBakery, Beaver Builder…).
-3. **Elementor widget** — a native "FormNX Form" widget with inline, popup and height controls. Popups open from a button.
+3. **Elementor widget** — a native "FormNX Form" widget with the same controls.
 
 ```text
 [formnx url="…"]                                            inline, auto-height
 [formnx url="…" height="900"]                               inline, fixed 900px
+[formnx url="…" transparent="true" hide_title="true"]       inline, transparent background, no form title
 [formnx url="…" type="popup" text="Contact us"]             popup button
 [formnx url="…" type="popup" trigger="button,exit"
         delay="4" scroll="60" fullscreen="true" close="false"]
@@ -69,6 +70,8 @@ FormNX is a full no-code form builder — this plugin brings everything it can d
 | --- | --- |
 | **Inline · auto-height** (default) | Resizes continuously to the form's content — no scrollbars or cut-off fields, even with conditional logic |
 | **Inline · fixed height** | Exact pixel height, loads zero JavaScript |
+| **Inline · transparent background** | Drops the form's own background, so your page shows behind it |
+| **Inline · hide form title** | Hides the form's logo, title and description (forms on FormNX's new look) |
 | **Popup** | Centered modal, triggered by **button**, **time delay**, **scroll depth** or **exit intent** (combinable) — fullscreen option, Esc/overlay dismiss, scroll lock |
 
 ![Popup embed](wp-assets/screenshot-3.png)
